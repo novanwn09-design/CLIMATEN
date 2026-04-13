@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Climaten · Monitoreo hormonal en transición menopáusica</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header con logo más visible -->
+        <header>
+            <div class="logo-wrapper">
+                <span class="logo-clima">Clima</span><span class="logo-ten">ten</span>
+            </div>
+            <p class="tagline" id="saludo-personal">Acompañamiento en tu transición menopáusica</p>
+        </header>
+
+        <!-- Perfil (se muestra solo si no existe, luego se minimiza) -->
+        <section class="perfil-card" id="perfil-card">
+            <div class="perfil-header">
+                <h3>🌸 Cuéntanos de ti</h3>
+                <button id="minimizar-perfil" class="minimizar-btn" style="display:none;">−</button>
+            </div>
+            <div id="perfil-contenido">
+                <div class="campo">
+                    <label>¿Cómo quieres que te llamemos?</label>
+                    <input type="text" id="nombre" placeholder="Ej. Mariana, Laura, tú...">
+                </div>
+                <div class="campo">
+                    <label>Edad</label>
+                    <input type="number" id="edad" placeholder="Ej. 49" min="35" max="65">
+                </div>
+                <div class="campo">
+                    <label>Última menstruación</label>
+                    <select id="ultima-menstruacion">
+                        <option value="">Selecciona</option>
+                        <option value="menstruo">Menstruo regular aún</option>
+                        <option value="irregular">Irregular (varía mucho)</option>
+                        <option value="6meses">Hace 6-11 meses</option>
+                        <option value="12meses">Hace 12+ meses</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label>Prueba rápida FSH (cromatografía)</label>
+                    <div class="fsh-binario">
+                        <label><input type="radio" name="fsh" value="positivo"> Positivo (FSH elevada)</label>
+                        <label><input type="radio" name="fsh" value="negativo"> Negativo (FSH normal)</label>
+                        <label><input type="radio" name="fsh" value="no"> No me la hice aún</label>
+                    </div>
+                </div>
+                <button id="guardar-perfil" class="btn-principal">Comenzar</button>
+            </div>
+            <div id="perfil-minimizado" style="display:none;">
+                <span id="resumen-perfil"></span>
+                <button id="editar-perfil" class="btn-texto">✎ Editar</button>
+            </div>
+        </section>
+
+        <!-- Termómetro de bienestar + registro rápido -->
+        <section class="registro-card">
+            <h3>🌡️ ¿Cómo estás hoy, <span id="nombre-usuario">amiga</span>?</h3>
+            <div class="emoji-termometro">
+                <button class="emoji-btn" data-bienestar="bien">😊 Bien</button>
+                <button class="emoji-btn" data-bienestar="regular">😐 Regular</button>
+                <button class="emoji-btn" data-bienestar="mal">😣 Mal</button>
+            </div>
+            <div id="frase-bienestar" class="frase-bienestar"></div>
+
+            <h3 style="margin-top: 24px;">📝 Síntomas (toca para cambiar intensidad)</h3>
+            <div class="sintomas-grid" id="sintomas-grid"></div>
+            
+            <button id="guardar-dia" class="btn-principal">💾 Guardar hoy</button>
+        </section>
+
+        <!-- Gráficas integradas -->
+        <section class="graficas-card">
+            <h3>📊 Tus tendencias (últimos 7 días)</h3>
+            <div class="grafica-container">
+                <canvas id="graficaSintomas" width="400" height="240"></canvas>
+                <p class="grafica-nota">Intensidad: 0=leve · 1=moderado · 2=intenso</p>
+            </div>
+            <div class="grafica-container">
+                <canvas id="graficaBienestar" width="400" height="180"></canvas>
+                <p class="grafica-nota" id="frase-tendencia"></p>
+            </div>
+        </section>
+
+        <!-- Plan de 3 minutos + señales de alarma (integrados) -->
+        <section class="plan-alarma-card">
+            <div class="plan-block">
+                <h3>⭐ Tu plan de 3 minutos, <span id="nombre-plan">amiga</span></h3>
+                <div id="plan-contenido">Registra varios días para recibir una recomendación personalizada.</div>
+            </div>
+            <div class="alarma-block">
+                <h3>⚠️ Señales de alarma</h3>
+                <ul>
+                    <li>Sangrado abundante después de 12 meses sin menstruación.</li>
+                    <li>Dolor pélvico intenso que no cede.</li>
+                    <li>Bochornos + dolor en pecho o falta de aire.</li>
+                    <li>Pensamientos de lastimarte → <strong>Línea de la Vida: 800 911 2000</strong></li>
+                </ul>
+                <small>Fuente: ACOG / NICE · Consulta siempre a tu médico.</small>
+            </div>
+        </section>
+
+        <!-- Reporte imprimible (solo estadísticas) -->
+        <section class="reporte-card">
+            <h3>🖨️ Reporte para tu médico</h3>
+            <button id="generar-reporte" class="btn-secundario">Preparar reporte imprimible</button>
+            <div id="reporte-contenido" class="reporte-oculto"></div>
+        </section>
+
+        <!-- Encuesta simple -->
+        <section class="encuesta-card">
+            <h3>📢 ¿Te está ayudando Climaten?</h3>
+            <div class="encuesta-emojis">
+                <button class="encuesta-opcion" data-encuesta="si">😊 Sí</button>
+                <button class="encuesta-opcion" data-encuesta="masomenos">😐 Regular</button>
+                <button class="encuesta-opcion" data-encuesta="no">😞 No</button>
+            </div>
+            <div id="gracias-encuesta" class="gracias-oculto">💜 ¡Gracias! Tu opinión nos ayuda.</div>
+        </section>
+
+        <footer>
+            <p>Climaten · Proyecto UAEMéx · Acompañamiento digital en menopausia</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

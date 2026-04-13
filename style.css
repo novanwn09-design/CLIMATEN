@@ -1,0 +1,304 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5eff7;
+    padding: 16px;
+}
+
+.app-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 20px 35px -10px rgba(103, 47, 143, 0.15);
+}
+
+/* HEADER - Logo más visible */
+header {
+    background: linear-gradient(135deg, #E2548B, #672F8F);
+    padding: 32px 24px 28px;
+    text-align: center;
+}
+
+.logo-wrapper {
+    background: rgba(255,255,255,0.95);
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 60px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 12px;
+}
+
+.logo-clima {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #E2548B;
+    letter-spacing: -0.5px;
+}
+
+.logo-ten {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #672F8F;
+    letter-spacing: -0.5px;
+}
+
+.tagline {
+    color: white;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Tarjetas generales */
+section {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f0e6f0;
+}
+
+h3 {
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+    color: #2d1b3e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Perfil */
+.perfil-card {
+    background: #fef9fb;
+}
+
+.perfil-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.minimizar-btn, .btn-texto {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #875DA1;
+    font-weight: bold;
+}
+
+.campo {
+    margin-bottom: 16px;
+}
+
+.campo label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #3d2a50;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 28px;
+    border: 1.5px solid #C6A4C5;
+    font-family: inherit;
+}
+
+.fsh-binario {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.fsh-binario label {
+    font-weight: normal;
+    display: inline-flex;
+    gap: 6px;
+}
+
+.btn-principal {
+    background: #E2548B;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 40px;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-secundario {
+    background: #A98FBC;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 40px;
+    cursor: pointer;
+}
+
+.emoji-termometro {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.emoji-btn {
+    flex: 1;
+    background: #f3eaf5;
+    border: none;
+    padding: 12px;
+    border-radius: 60px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.emoji-btn:hover {
+    background: #DD7FA8;
+    color: white;
+}
+
+.frase-bienestar {
+    background: #F3EDF5;
+    padding: 14px;
+    border-radius: 28px;
+    text-align: center;
+    font-weight: 500;
+    color: #672F8F;
+    margin: 12px 0;
+}
+
+.sintomas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.sintoma-item {
+    background: #faf7fc;
+    border-radius: 40px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    border: 1.5px solid #C6A4C5;
+    font-weight: 500;
+}
+
+.sintoma-item.seleccionado {
+    background: #E2548B;
+    border-color: #E2548B;
+    color: white;
+}
+
+.intensidad {
+    font-size: 0.7rem;
+    background: white;
+    border-radius: 30px;
+    padding: 2px 8px;
+    color: #672F8F;
+}
+
+.graficas-card {
+    background: #FEFBF5;
+}
+
+.grafica-container {
+    margin: 20px 0;
+}
+
+canvas {
+    max-width: 100%;
+    height: auto;
+    background: white;
+    border-radius: 24px;
+    padding: 8px;
+}
+
+.plan-alarma-card {
+    background: #F9F3F7;
+}
+
+.plan-block {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed #DD7FA8;
+}
+
+.alarma-block ul {
+    margin-left: 20px;
+    color: #4a2e5a;
+    line-height: 1.5;
+}
+
+.reporte-card {
+    background: white;
+}
+
+.reporte-oculto {
+    display: none;
+}
+
+.reporte-visible {
+    display: block;
+    background: #f4f0f7;
+    padding: 16px;
+    margin-top: 16px;
+    border-radius: 20px;
+    font-family: monospace;
+    white-space: pre-wrap;
+    font-size: 0.85rem;
+}
+
+.encuesta-emojis {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.encuesta-opcion {
+    background: #EDE4F0;
+    border: none;
+    padding: 10px;
+    border-radius: 50px;
+    flex: 1;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.gracias-oculto {
+    display: none;
+    text-align: center;
+    margin-top: 12px;
+    color: #E2548B;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.7rem;
+    color: #875DA1;
+    background: white;
+}
+
+@media (max-width: 550px) {
+    .sintomas-grid {
+        grid-template-columns: 1fr;
+    }
+    .emoji-termometro {
+        flex-direction: column;
+    }
+    body {
+        padding: 8px;
+    }
+}
